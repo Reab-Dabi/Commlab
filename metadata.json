@@ -1,0 +1,8 @@
+{
+  "name": "Remix CommLab Studio",
+  "description": "Interactive analog communication systems educational simulator with real-time signal generation, FFT spectrum analysis, and AM modulation and demodulation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
