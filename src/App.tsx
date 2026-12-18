@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { AMModulationLab } from './labs/AMModulationLab';
 import { DashboardView, type ActiveRoute } from './labs/DashboardView';
+import { FMModulationLab } from './labs/FMModulationLab';
+import { PMModulationLab } from './labs/PMModulationLab';
 import { SignalGeneratorLab } from './labs/SignalGeneratorLab';
 import { TheoryAndHelpView } from './labs/TheoryAndHelpView';
 
@@ -8,6 +10,8 @@ const NAV_ITEMS: { id: ActiveRoute; label: string }[] = [
   { id: 'dashboard', label: 'Dashboard' },
   { id: 'signals', label: 'Signals & Transforms' },
   { id: 'am', label: 'AM Modulation' },
+  { id: 'fm', label: 'FM Modulation' },
+  { id: 'pm', label: 'PM Modulation' },
   { id: 'theory', label: 'Theory & Tests' },
 ];
 
@@ -71,6 +75,8 @@ export default function App() {
         {route === 'dashboard' && <DashboardView onNavigate={setRoute} />}
         {route === 'signals' && <SignalGeneratorLab />}
         {route === 'am' && <AMModulationLab />}
+        {route === 'fm' && <FMModulationLab />}
+        {route === 'pm' && <PMModulationLab />}
         {route === 'theory' && <TheoryAndHelpView />}
       </main>
 

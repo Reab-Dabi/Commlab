@@ -11,7 +11,7 @@ import {
 import { runMathVerificationSuite } from '../dsp/verification';
 import type { VerificationResult } from '../dsp/types';
 
-export type ActiveRoute = 'dashboard' | 'signals' | 'am' | 'theory';
+export type ActiveRoute = 'dashboard' | 'signals' | 'am' | 'fm' | 'pm' | 'theory';
 
 interface DashboardViewProps {
   onNavigate: (route: ActiveRoute) => void;
@@ -37,22 +37,31 @@ const ROADMAP_STAGES = [
       'Conventional DSB-FC AM across Mathematical, Audio, and Video scanline inputs; AWGN channel, diode-RC envelope detector, coherent product detector, and reconstructed playback/frames.',
   },
   {
-    stage: 'Stage 3–4',
-    title: 'Standalone DSB-SC, SSB & FM Explorers',
-    status: 'Scheduled',
-    implemented: false,
-    route: null,
+    stage: 'Stage 3',
+    title: 'FM Modulation, Emphasis & Link Analysis',
+    status: 'Active & Verified',
+    implemented: true,
+    route: 'fm' as ActiveRoute,
     summary:
-      'Dedicated tone-level Bessel Jn(β) explorer, Carson’s rule analyzer, and standalone DSB-SC/SSB/FM waveform laboratories.',
+      'Frequency modulation with post-modulation pre-emphasis, AWGN channel, I/Q discriminator, post-demodulation de-emphasis, RF link budget, and noise figure analysis.',
+  },
+  {
+    stage: 'Stage 4',
+    title: 'PM Modulation, Emphasis & Link Analysis',
+    status: 'Active & Verified',
+    implemented: true,
+    route: 'pm' as ActiveRoute,
+    summary:
+      'Phase modulation with post-modulation pre-emphasis, AWGN channel, coherent phase demodulator, post-demodulation de-emphasis, RF link budget, and noise figure analysis.',
   },
   {
     stage: 'Stage 5–6',
-    title: 'Superheterodyne Receiver & Link Budget',
+    title: 'Standalone DSB-SC, SSB & Superheterodyne',
     status: 'Scheduled',
     implemented: false,
     route: null,
     summary:
-      'RF/LO mixer IF stage (fIF = |fLO − fRF|), pre-emphasis/de-emphasis filtering, and RF link budget / noise figure calculator.',
+      'Dedicated tone-level Bessel Jn(β) explorer, standalone DSB-SC/SSB waveform laboratories, and RF/LO mixer IF stage (fIF = |fLO − fRF|).',
   },
 ];
 
@@ -103,6 +112,22 @@ export function DashboardView({ onNavigate }: DashboardViewProps) {
               <Radio className="h-4 w-4 text-blue-600" />
               AM Modulation
             </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('fm')}
+              className="flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+            >
+              <Radio className="h-4 w-4 text-emerald-600" />
+              FM Modulation
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('pm')}
+              className="flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+            >
+              <Radio className="h-4 w-4 text-indigo-600" />
+              PM Modulation
+            </button>
           </div>
         </div>
 
@@ -113,11 +138,11 @@ export function DashboardView({ onNavigate }: DashboardViewProps) {
               Active Laboratories
             </div>
             <div className="font-mono text-2xl font-bold text-slate-900 tabular-nums">
-              2 Active Laboratories
+              4 Active Laboratories
             </div>
             <p className="text-xs text-slate-600">
-              Continuous-Time Signals &amp; Transforms and AM Modulation &amp; Demodulation, each
-              supporting Mathematical, Audio, and Video inputs.
+              Signals &amp; Transforms, AM Modulation, FM Modulation, and PM Modulation
+              (with Pre/De-Emphasis, Link Budget, and Noise Figure Analysis).
             </p>
           </div>
 
